@@ -24,6 +24,13 @@ this repo, so GitHub is the single source of truth — never leave work only in 
   إيه», show him the latest lines as a numbered list; when he picks one, continue that work.
 
 ## Status
+- **v2026.12.05.2** (2026-12-05, committed LOCALLY with .1, push waits for his yes): .1 = TrueLoop name + logos + bottom bar pin.
+  .2 = iPhone never changes an installed home-screen icon / name (Apple), Android Chrome only via ⋮ «Review app update» (user confirms;
+  icon URLs now `?v=2` so Chrome refetches). So the OLD icon (iPhone, standalone, had data when this version arrived → `uues_icon='old'`)
+  shows a card «📲 انقل» → `mvPack()` = ONE file `TrueLoop_Ohda_Move_<date>.json` = `TLMOVE1 <len>
+` + JSON (data + `settings` +
+  photo index) + raw photo blobs → share sheet; a NEW empty icon (`uues_icon='new'`) shows «📥 رجّع ملف النقل» → `mvRestore()` (rsFile).
+  Tested in the browser: 3 photos restored byte-identical, settings / signature / receipts back, old JSON backups still restore, EN clean.
 - **v2026.10.21.5** (2026-10-21): receipt reader UNDERSTANDS the receipt (he said the biggest number is not always the
   total; .4 took the max). `readReceipt` scores every money figure: words on its line (Total/الإجمالي +4, grand/due/incl.
   VAT/شامل/المستحق +6, mada/card +2, Amount/SAR/المبلغ +2; sub-total/excl −4, VAT-only −4, cash/change/discount −5,

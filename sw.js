@@ -1,5 +1,5 @@
-const CACHE='uues-pc-v62';
-const ASSETS=['./','index.html','exceljs.min.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png','jsQR.js','logo-full.png','logo-mark.png','qr-install.png'];
+const CACHE='uues-pc-v63';
+const ASSETS=['./','index.html','exceljs.min.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png','icon-192.png?v=2','icon-512.png?v=2','apple-touch-icon.png?v=2','maskable-512.png?v=2','jsQR.js','logo-full.png','logo-mark.png','qr-install.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 /* never answer with nothing: an empty answer is Safari's «FetchEvent.respondWith … Returned response is null» page */

@@ -17,7 +17,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#1d64a8">
 <link rel="icon" href="icon-192.png">
-<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png?v=2">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="عهدة TrueLoop">
@@ -788,6 +788,7 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
       <strong>آخر التحديثات</strong>
       <ul class="log">
         <li><b class="num">2026.12.05</b><span>🎨 التطبيق بقى باسم ولوجو TrueLoop، بصور حادة على كل المقاسات. والشريط اللي تحت بقى ثابت في آخر الشاشة على الآيفون. فورم العهدة والإكسل زي ما هما.</span></li>
+        <li><b class="num">2026.12.05</b><span>📲 الآيفون مش بيغيّر الأيقونة المتثبّتة لوحده، فالأيقونة القديمة بقى فيها زرار «📲 انقل» يحفظ عهدك وصورها وإعداداتك في ملف واحد، والأيقونة الجديدة ترجّعه بـ «📥 رجّع ملف النقل».</span></li>
         <li><b class="num">2026.11.16</b><span>🌙 اختار شكل التطبيق: فاتح أو غامق أو تلقائي زي الموبايل (من «عن التطبيق»). ملف العهدة بيفضل أبيض زي ما هو.</span></li>
         <li><b class="num">2026.11.15</b><span>📸 صور الفواتير بأعلى جودة: الصورة بتتحفظ بدقتها الكاملة (12 ميجا)، زرار «📸 كاميرا الموبايل» بيفتح كاميرا الموبايل نفسها، والصور في ملف العهدة أوضح.</span></li>
         <li><b class="num">2026.11.15</b><span>📎 فاتورة الـ PDF بتتحط بنفس عدد صفحاتها ونفس مقاسها في ملف العهدة (من غير دمج ولا تصغير)، وزرار 📄 بتاع الفاتورة القديمة بيفتح الملفات زي الفاتورة الجديدة.</span></li>
@@ -931,6 +932,8 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
   <p>عهدك متسجلة على الموبايل ده بس. خد نسخة في ثانية واحفظها في iCloud Drive أو ابعتها لنفسك على واتساب.</p>
   <ol class="wSteps"><li><span>دوس «💾 احفظ النسخة».</span></li><li><span id="bkStep2"></span></li></ol>
   <button class="btn primary big" id="bkNow" type="button">💾 احفظ النسخة</button><button class="gaSkip" id="bkLater" type="button">بعدين</button></div></div>
+<div class="viewer bkOv" id="mvOv" hidden><div class="bkCard"><div class="bkIco">📲</div><b id="mvT"></b><p id="mvP"></p><ol class="wSteps" id="mvSteps"></ol>
+  <button class="btn primary big" id="mvSave" type="button"></button><button class="btn big" id="mvOpen" type="button"></button><button class="gaSkip" id="mvLater" type="button">بعدين</button></div></div>
 <div class="getApp" id="getApp" hidden><div class="gaCard">
   <img class="gaIcon" src="icon-192.png" alt="">
   <h2>عهدة TrueLoop</h2>
@@ -1063,7 +1066,7 @@ const EN={
  'قول العهدة بصوتك':'Say your custody','المشروع والتاريخ والفواتير في جملة واحدة — زي ما بتحكيها لزميلك.':'Project, dates and invoices in one sentence — just like telling a colleague.',
  'راجع بلمسة':'Review in a tap','التطبيق بيرتب الفواتير ويحسب الأيام والوجبات. أي رقم تقدر تعدّله بلمسة.':'The app sorts the invoices and counts days and meals. Fix any number with a tap.',
  'طلّع Excel وتابع رصيدك':'Export Excel, track your balance','فورم UUES Expenses Report جاهز للحسابات، وتعرف دايماً ليك ولا عليك.':'A ready UUES Expenses Report for accounts — and you always know who owes whom.',
- '🎨 التطبيق بقى باسم ولوجو TrueLoop، بصور حادة على كل المقاسات. والشريط اللي تحت بقى ثابت في آخر الشاشة على الآيفون. فورم العهدة والإكسل زي ما هما.':'🎨 The app now carries the TrueLoop name and logo, sharp at every size. The bottom bar now stays at the bottom of the screen on iPhone. The custody form and Excel are unchanged.','المظهر':'Appearance','🌗 تلقائي':'🌗 Auto','☀️ فاتح':'☀️ Light','🌙 غامق':'🌙 Dark','🌙 اختار شكل التطبيق: فاتح أو غامق أو تلقائي زي الموبايل (من «عن التطبيق»). ملف العهدة بيفضل أبيض زي ما هو.':'🌙 Choose the app look: light, dark or auto like the phone (in «About»). The custody file stays white as before.',
+ '🎨 التطبيق بقى باسم ولوجو TrueLoop، بصور حادة على كل المقاسات. والشريط اللي تحت بقى ثابت في آخر الشاشة على الآيفون. فورم العهدة والإكسل زي ما هما.':'🎨 The app now carries the TrueLoop name and logo, sharp at every size. The bottom bar now stays at the bottom of the screen on iPhone. The custody form and Excel are unchanged.','📲 الآيفون مش بيغيّر الأيقونة المتثبّتة لوحده، فالأيقونة القديمة بقى فيها زرار «📲 انقل» يحفظ عهدك وصورها وإعداداتك في ملف واحد، والأيقونة الجديدة ترجّعه بـ «📥 رجّع ملف النقل».':'📲 iPhone never changes an installed icon by itself, so the old icon now has a «📲 Move» button that saves your custodies, photos and settings in one file, and the new icon restores it with «📥 Restore the move file».','📲 انقل':'📲 Move','📥 رجّع ملف النقل':'📥 Restore the move file','المظهر':'Appearance','🌗 تلقائي':'🌗 Auto','☀️ فاتح':'☀️ Light','🌙 غامق':'🌙 Dark','🌙 اختار شكل التطبيق: فاتح أو غامق أو تلقائي زي الموبايل (من «عن التطبيق»). ملف العهدة بيفضل أبيض زي ما هو.':'🌙 Choose the app look: light, dark or auto like the phone (in «About»). The custody file stays white as before.',
  'تخطي':'Skip','التالي':'Next','السكن':'Lodging','المواصلات':'Transport','متنوع':'Misc.','دوّر بالمشروع أو الكود أو الرقم…':'Search by project, code or number…',
  'آخر التحديثات':'What’s new','🧾 قارئ الفواتير بقى بيفهم الفاتورة: بيعرف الإجمالي شامل الضريبة من الكلام اللي جنبه وحسبة الضريبة (مش أكبر رقم)، وبيعرف نوعها (بنزين، فندق، تاكسي…) — ولو مش متأكد بيقولك تختار الرقم الصح.':'🧾 The receipt reader now understands the receipt: it finds the total incl. VAT from the words next to it and the VAT maths (not just the biggest figure), and knows its type (fuel, hotel, taxi…) — if unsure it asks you to tap the right number.','🔒 الصفحة بقت ثابتة من غير زوم، وشريط الإجمالي فاضل تحت. وزرار 📄 جنب أي فاتورة قديمة بيفتح كاميرا السكان.':'🔒 The page no longer zooms and the total bar stays at the bottom. The 📄 button next to any old invoice opens the scan camera.','➕ صفحة كمان':'➕ Add page','حذف الصفحة دي':'Delete this page','🎯 الكاميرا بقت بتلقط حرف الورقة نفسه: بتشتغل على ترابيزة بيضا أو خشب، ولو إيدك ماسكة الفاتورة.':'🎯 The camera now finds the paper edges themselves: works on a white or wooden table, even with your hand holding the receipt.','📸 كاميرا سكان جوه التطبيق زي واتساب: بتحوّط الفاتورة بإطار وتصوّر لوحدها (أو يدوي)، واختيار أبيض وأسود أو ألوان.':'📸 In-app scan camera like WhatsApp: it outlines the receipt and shoots by itself (or manually), black & white or colour.','📄 السكان بقى أنضف: بيشيل الظل، الورقة بيضا والكلام أوضح وبدقة أعلى — وزرار 📷 بتاع الفاتورة القديمة بيعدّي على السكان كمان.':'📄 Cleaner scans: shadows removed, white paper, sharper text at higher resolution — and an existing invoice’s 📷 button uses the scanner too.','📄 ماسح مستندات: التطبيق بيلاقي أطراف الفاتورة لوحده، بيعدّلها لو متصوّرة مايلة ويخلّيها أوضح زي السكانر.':'📄 Document scanner: the app finds the receipt edges, straightens a tilted photo and cleans it like a scanner.','📋 الصق الفاتورة على طول من واتساب (نسخ ← لصق)، وفواتير الـ PDF بتتقري وتتحط في الملف زي الصور.':'📋 Paste a receipt straight from WhatsApp (Copy → Paste), and PDF receipts are read and added to the file like photos.','📷 صوّر الفواتير ورا بعض — كل فاتورة بتاخد رقم، وتتحط مترقمة بعد الفورم في ملف PDF واحد تبعته مرة واحدة.':'📷 Snap receipts one after another — each gets a number and goes, numbered, after the form in ONE PDF file you send at once.','✍️ توقيعك على الفورم، 🧾 صور الفواتير بعد الفورم في الـ PDF، 📅 تاريخ لكل فاتورة («بنزين 110 يوم 3»)، 📷 صوّر الفاتورة والتطبيق يقراها، 💾 نسخة احتياطية كل أسبوع بدوسة.':'✍️ Your signature on the form, 🧾 receipt photos after the form in the PDF, 📅 a date per invoice («fuel 110 day 3»), 📷 snap a receipt and the app reads it, 💾 one-tap weekly backup.','📲 باركود للتطبيق: زميلك يصوّره ويضيف التطبيق بزرار واحد — واللوجو بقى ملوّن في الطباعة والـ Excel.':'📲 App QR code: a colleague scans it and adds the app with one button — and the logo is now in colour in print and Excel.','👁️ عرض العهدة كصورة واضحة A4 — شاركها واتساب أو اطبعها على طول، والـ PDF بقى مظبوط على ورقة A4 في أي موبايل.':'👁️ View a custody as a sharp A4 picture — share it on WhatsApp or print it right away; PDF now fits A4 on every phone.','تحليل المصروفات بالشهور والأنواع، بحث في العهد، وتنبيهات للعهد المتأخرة والنسخة الاحتياطية.':'Spending insights by month and type, custody search, and reminders for late custodies and backups.',
  'رصيد العهدة: المستلم والمصروف، ومدين أو دائن — ونسخة إنجليزي كاملة.':'Cash balance: received vs. spent, debit or credit — plus a full English version.',
@@ -1338,6 +1341,8 @@ function renderAlerts(){
   let bk=0; try{bk=+localStorage.getItem('uues_bk')||0}catch(e){}
   const bd=bk?Math.floor((Date.now()-bk)/864e5):null;
   if(custodies.length&&(bd===null||bd>14)) out.push({ico:'💾',txt:bd===null?tr('لسه ما خدتش نسخة احتياطية — لو الموبايل ضاع العهد هتضيع معاه','No backup yet — if the phone is lost, your custodies go with it'):tr(`آخر نسخة احتياطية من ${bd} يوم`,`Last backup was ${bd} days ago`),btn:'💾 خد نسخة احتياطية',go:()=>$('bkBtn').click()});
+  if(MV_ICON==='old') out.unshift({ico:'📲',txt:mvSaved()?tr('ملف النقل اتحفظ — رجّعه في أيقونة TrueLoop الجديدة، ولما تشوف عهدك هناك امسح الأيقونة دي','Move file saved — restore it in the new TrueLoop icon; once you see your custodies there, delete this icon'):tr('الأيقونة دي قديمة — انقل عهدك لأيقونة TrueLoop الجديدة من غير ما يضيع حاجة','This is the old icon — move your custodies to the new TrueLoop icon without losing anything'),btn:'📲 انقل',go:mvShow});
+  if(MV_ICON==='new'&&!custodies.length) out.unshift({ico:'📥',txt:tr('جاي من الأيقونة القديمة؟ رجّع عهدك من ملف النقل','Coming from the old icon? Restore your custodies from the move file'),btn:'📥 رجّع ملف النقل',go:()=>$('rsFile').click()});
   out.forEach(a=>{const b=document.createElement('button');b.type='button';b.className='alert';
     const i=document.createElement('span');i.className='aIco';i.textContent=a.ico;const s=document.createElement('span');s.className='aTxt';s.textContent=a.txt;
     b.append(i,s);if(a.btn){const k=document.createElement('span');k.className='aBtn';k.textContent=a.btn;b.appendChild(k)}
@@ -2973,7 +2978,8 @@ $('bkBtn').onclick=()=>{try{localStorage.setItem('uues_bk',String(Date.now()))}c
   saveFile(`UUES_Ohda_Backup_${todayISO()}.json`,JSON.stringify(o,null,1),'application/json')};
 $('rsBtn').onclick=()=>$('rsFile').click();
 $('rsFile').onchange=async e=>{const f=e.target.files&&e.target.files[0];e.target.value='';if(!f)return;
-  try{const d=JSON.parse(await f.text());if(!d||typeof d!=='object'||!d.custodies)throw 0;
+  try{if(await mvRestore(f))return;
+    const d=JSON.parse(await f.text());if(!d||typeof d!=='object'||!d.custodies)throw 0;
     if(!mergeBackup(d))throw 0}
   catch(err){toast('الملف ده مش نسخة احتياطية من الأبلكيشن')}};
 /* ---------- import code / link (#import=…): moves custodies to this phone without a file ----------
@@ -3113,6 +3119,50 @@ setTimeout(()=>{if(bkDue()&&!GA&&$('getApp').hidden&&$('tour').hidden)$('bkOv').
 $('bkStep2').innerHTML=tr('اختار «حفظ في الملفات» <bdi>Save to Files</bdi> ← <bdi>iCloud Drive</bdi> — أو واتساب.','Choose <bdi>Save to Files</bdi> → <bdi>iCloud Drive</bdi> — or WhatsApp.');
 $('bkNow').onclick=()=>{$('bkOv').hidden=true;$('bkBtn').click()};
 $('bkLater').onclick=()=>{$('bkOv').hidden=true;try{localStorage.setItem('uues_bk_snooze',todayISO())}catch(e){}};
+/* ---------- 📲 move to the new TrueLoop icon. iPhone never changes an installed icon / name (Apple takes them once, at «Add to Home Screen»),
+   and every home-screen icon has its OWN storage → the old icon packs ONE file (custodies, settings, signature, receipt photos) and the new
+   icon restores it. File = «TLMOVE1 <json length>\n» + JSON + the photo blobs one after another (no base64: 100 MB of photos stay light).
+   MV_ICON: 'old' = installed icon that already had data when this version arrived (iPhone only), 'new' = icon that started empty. ---------- */
+var MV_ICON='';
+const MV_KEYS=['uues_rate','uues_lang','uues_theme','uues_mgr','uues_mgrmail','uues_finmail','uues_subj','uues_camauto','uues_tour'];
+function mvInit(o){try{
+  const ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  let k=localStorage.getItem('uues_icon');
+  if(!k&&standalone){k=Object.keys(o.custodies||{}).length?'old':'new';localStorage.setItem('uues_icon',k)}
+  MV_ICON=ios&&standalone?(k||''):''}catch(e){}}
+const mvSaved=()=>{try{return !!localStorage.getItem('uues_moved')}catch(e){return false}};
+function mvShow(){
+  $('mvT').textContent=tr('انقل للأيقونة الجديدة','Move to the new icon');
+  $('mvP').textContent=tr('الآيفون مش بيغيّر أيقونة أو اسم تطبيق متثبّت أبداً — دي قاعدة أبل لكل المواقع. وكل أيقونة ليها بياناتها لوحدها، فهننقل عهدك بملف واحد:','iPhone never changes the icon or name of an installed app — Apple\'s rule for every website. Each icon keeps its own data, so we move your custodies with one file:');
+  $('mvSteps').innerHTML=[tr('دوس «💾 احفظ ملف النقل» ← اختار «حفظ في الملفات» <bdi>Save to Files</bdi>.','Tap «💾 Save the move file» → <bdi>Save to Files</bdi>.'),
+    tr('دوس «🌐 افتح في Safari» ← زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» <bdi>Add to Home Screen</bdi>.','Tap «🌐 Open in Safari» → Share → <bdi>Add to Home Screen</bdi>.'),
+    tr('افتح أيقونة TrueLoop الجديدة ← «📥 رجّع ملف النقل» ← اختار الملف.','Open the new TrueLoop icon → «📥 Restore the move file» → pick the file.'),
+    tr('لما تشوف عهدك وصورها في الجديدة، امسح الأيقونة القديمة (مش قبل كده).','When your custodies and photos show in the new one, delete the old icon (not before).')].map(t=>'<li><span>'+t+'</span></li>').join('');
+  $('mvSave').textContent=tr('💾 احفظ ملف النقل','💾 Save the move file');$('mvOpen').textContent=tr('🌐 افتح في Safari','🌐 Open in Safari');
+  $('mvOv').hidden=false}
+async function mvPack(){
+  const o=LS.read(), ks=[...await PDB.keys().catch(()=>[])], blobs=[], idx=[];
+  for(const k of ks){const b=await PDB.get(k).catch(()=>null);if(b){blobs.push(b);idx.push([k,b.type||'',b.size])}}
+  const set={};MV_KEYS.forEach(k=>{try{const v=localStorage.getItem(k);if(v!==null)set[k]=v}catch(e){}});
+  const j=new TextEncoder().encode(JSON.stringify({...o,app:'uues-petty-cash',move:1,savedAt:new Date().toISOString(),settings:set,photos:idx}));
+  return new Blob(['TLMOVE1 '+j.length+'\n',j,...blobs],{type:'application/json'})}
+$('mvSave').onclick=async()=>{toast(tr('بجهّز الملف…','Preparing the file…'));
+  try{const b=await mvPack();await saveFile(`TrueLoop_Ohda_Move_${todayISO()}.json`,b,'application/json');
+    try{localStorage.setItem('uues_moved',String(Date.now()));localStorage.setItem('uues_bk',String(Date.now()))}catch(e){}renderAlerts()}
+  catch(e){toast(tr('الملف ما اتعملش — جرّب تاني','The file was not made — try again'))}};
+$('mvOpen').onclick=()=>{window.open(APP_URL+'?i=1','_blank')};
+$('mvLater').onclick=()=>{$('mvOv').hidden=true};
+async function mvRestore(f){
+  const h=await f.slice(0,32).text(), m=h.match(/^TLMOVE1 (\d+)\n/); if(!m) return false;
+  const st=m[0].length+(+m[1]), d=JSON.parse(await f.slice(m[0].length,st).text());
+  if(!d||!d.custodies||!confirm(tr(`هترجّع ${Object.keys(d.custodies).length} عهدة و${(d.photos||[]).length} صورة فاتورة والإعدادات على الأيقونة دي. موافق؟`,`Restore ${Object.keys(d.custodies).length} custodies, ${(d.photos||[]).length} receipt photos and the settings here?`)))return true;
+  let at=st, n=0;
+  for(const [k,t,sz] of d.photos||[]){try{const b=f.slice(at,at+sz,t);await PDB.put(k,new Blob([await b.arrayBuffer()],{type:t}));photoKeys.add(k);n++}catch(e){}at+=sz}
+  Object.entries(d.settings||{}).forEach(([k,v])=>{try{if(localStorage.getItem(k)===null)localStorage.setItem(k,v)}catch(e){}});
+  try{const r=+(d.settings||{}).uues_rate;if(r)RATE=r;localStorage.setItem('uues_bk',String(Date.now()))}catch(e){}
+  if(!mergeBackup(d))throw 0;
+  if(n<(d.photos||[]).length)setTimeout(()=>alert(tr(`${(d.photos||[]).length-n} صورة ما اترجعتش — المساحة ممكن تكون مش كفاية`,`${(d.photos||[]).length-n} photos were not restored — storage may be full`)),400);
+  return true}
 /* «📤 ابعت لزميل»: phone share sheet (WhatsApp…) with a ready message and the link */
 const APP_URL='https://elsaiedharfoush14.github.io/uues-petty-cash/';
 const SHARE_TXT=tr('عهدة TrueLoop 📋\nسجّل فواتير العهدة بصوتك، والتطبيق يحسب الأيام والوجبات ويطلّع فورم Expenses Report على Excel.\nافتح اللينك وضيفه على الشاشة الرئيسية:','TrueLoop Petty Cash 📋\nRecord your custody invoices by voice — the app counts days and meals and exports the Expenses Report form to Excel.\nOpen the link and add it to your home screen:');
@@ -3122,7 +3172,7 @@ $('shBtn').onclick=async()=>{
 };
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- quick update: version.json is never cached; a newer one shows a bar, one tap reloads ---------- */
-const APP_VER='2026.12.05.1';
+const APP_VER='2026.12.05.2';
 $('verTxt').textContent=APP_VER;
 /* update = check the internet first, then let the new service worker take over; the saved copy is NOT deleted
    (deleting it and then losing the connection left Safari with «FetchEvent.respondWith … Returned response is null»);
@@ -3164,7 +3214,7 @@ function lsColl(name){return{doc:id=>({
   receipts=Object.entries(o.receipts||{}).map(([id,r])=>({...r,id}));
   custodies=Object.entries(o.custodies||{}).map(([id,c])=>({...c,id}));
   projects=Object.entries(o.projects||{}).map(([id,p])=>({...p,id})).sort((x,y)=>x.name.localeCompare(y.name));
-  setEmp(o.name||''); setSig(o.sig||''); renderProjects(); render();
+  mvInit(o); setEmp(o.name||''); setSig(o.sig||''); renderProjects(); render();
 })();
 </script>
 </body>

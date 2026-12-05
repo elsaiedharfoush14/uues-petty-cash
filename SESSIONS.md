@@ -54,3 +54,6 @@
 2026-11-15 | PETTY · عام | continued from the DOCS session: live = v2026.11.15.2 checked; nothing to code, waits for his iPhone test of .1/.2; cloud-backup diff kept uncommitted
 2026-11-16 | PETTY · عام | compared the app with the YouTube delivery-app course; built + tested appearance switch (dark / light / auto) v2026.11.16.1, commit f735327 local, push waits for his yes
 2026-11-16 | PETTY · عام | v2026.11.16.1 pushed on his yes, live (Pages deploy OK)
+2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | v2026.12.05.1 TrueLoop name + sharp logos + bottom bar fix, tested in browser, committed locally, push waits for his yes
+2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | he held the push: wants the installed icon to change by itself (REQ 11); moved to a new session at 249k
+2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | REQ 11 checked: iPhone never updates an installed icon (Android Chrome asks the user: ⋮ Review app update); built v2026.12.05.2 «📲 انقل» move file (custodies + settings + signature + receipt photos) -> «📥 رجّع ملف النقل» in the new icon, icon URLs ?v=2; browser-tested, committed locally, push waits for his yes
