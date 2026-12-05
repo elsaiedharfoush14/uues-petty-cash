@@ -60,3 +60,4 @@
 2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | v2026.12.05.1 + .2 pushed on his yes, live (version.json = 2026.12.05.2); waits for his iPhone test of the move
 2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | «افتح في Safari» reopened the app on his iPhone -> v2026.12.05.3: copy link + x-safari-https scheme + paste-in-Safari note; pushed
 2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | icon background black -> white with colour mark; new name «عهدتي» (EN Ohdati Petty Cash) chosen on his «اختار اسم»; v2026.12.05.4 pushed
+2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | v2026.12.05.5: EN text for the 2 changelog lines of 11.15 (English mode now has no Arabic except the language button + his name); pushed
