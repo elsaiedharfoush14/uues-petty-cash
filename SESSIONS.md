@@ -59,3 +59,4 @@
 2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | REQ 11 checked: iPhone never updates an installed icon (Android Chrome asks the user: ⋮ Review app update); built v2026.12.05.2 «📲 انقل» move file (custodies + settings + signature + receipt photos) -> «📥 رجّع ملف النقل» in the new icon, icon URLs ?v=2; browser-tested, committed locally, push waits for his yes
 2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | v2026.12.05.1 + .2 pushed on his yes, live (version.json = 2026.12.05.2); waits for his iPhone test of the move
 2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | «افتح في Safari» reopened the app on his iPhone -> v2026.12.05.3: copy link + x-safari-https scheme + paste-in-Safari note; pushed
+2026-12-05 | PETTY · TrueLoop · اللوجو والشريط اللي تحت | icon background black -> white with colour mark; new name «عهدتي» (EN Ohdati Petty Cash) chosen on his «اختار اسم»; v2026.12.05.4 pushed

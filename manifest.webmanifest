@@ -1,6 +1,6 @@
 {
- "name": "عهدة TrueLoop",
- "short_name": "عهدة TrueLoop",
+ "name": "عهدتي",
+ "short_name": "عهدتي",
  "description": "سجّل عهدتك بصوتك… والباقي علينا — تصفية العهدة وفورم الإكسل",
  "lang": "ar",
  "dir": "rtl",
@@ -12,17 +12,17 @@
  "theme_color": "#1d64a8",
  "icons": [
   {
-   "src": "icon-192.png?v=2",
+   "src": "icon-192.png?v=3",
    "sizes": "192x192",
    "type": "image/png"
   },
   {
-   "src": "icon-512.png?v=2",
+   "src": "icon-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png"
   },
   {
-   "src": "maskable-512.png?v=2",
+   "src": "maskable-512.png?v=3",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

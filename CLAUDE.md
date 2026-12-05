@@ -24,6 +24,11 @@ this repo, so GitHub is the single source of truth — never leave work only in 
   إيه», show him the latest lines as a numbered list; when he picks one, continue that work.
 
 ## Status
+- **v2026.12.05.4** (2026-12-05): he said the icon background is black in day mode + «اختار اسم» instead of «عهدة TrueLoop» →
+  home-screen icons = WHITE background + the colour TrueLoop mark (from `TrueLoop_Brand\logo\png_hd\TrueLoop_mark.png`, old navy ones in
+  %TEMP%\petty_old_icons_navy), icon URLs `?v=3`; app name «عهدتي» / EN «Ohdati Petty Cash» (title, manifest, apple title, splash, header,
+  About, install texts, QR poster, offline page); TrueLoop stays as the logo. `uues_icon='new'` (navy icon of .2/.3) with data now counts as
+  'old' → it shows «📲 انقل» too; an empty icon born now = 'w' → «📥 رجّع ملف النقل».
 - **v2026.12.05.3** (2026-12-05): he said «🌐 افتح في Safari» just reopened the app (an installed iPhone app opens its own site's links
   inside itself). Now: link copied to the clipboard + `location.href='x-safari-'+url` (Safari's own scheme, undocumented); if the app is
   still visible 1.5 s later, a yellow note `#mvNote` says: close the app → Safari → paste in the address bar → Share → Add to Home Screen.
