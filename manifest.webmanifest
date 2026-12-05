@@ -1,7 +1,7 @@
 {
- "name": "عهدة UUES",
- "short_name": "عهدة UUES",
- "description": "سجّل عهدتك بصوتك… والباقي علينا — تصفية العهدة لموظفي UUES",
+ "name": "عهدة TrueLoop",
+ "short_name": "عهدة TrueLoop",
+ "description": "سجّل عهدتك بصوتك… والباقي علينا — تصفية العهدة وفورم الإكسل",
  "lang": "ar",
  "dir": "rtl",
  "start_url": "./",

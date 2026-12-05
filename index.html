@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>عهدة UUES</title>
-<meta name="description" content="تصفية العهدة لموظفي UUES — سجّل فواتيرك بالكلام وطلّع فورم الإكسل.">
+<title>عهدة TrueLoop</title>
+<meta name="description" content="تصفية العهدة بصوتك — سجّل فواتيرك بالكلام وطلّع فورم الإكسل.">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="UUES">
-<meta property="og:title" content="عهدة UUES — تصفية العهدة بصوتك">
+<meta property="og:site_name" content="TrueLoop">
+<meta property="og:title" content="عهدة TrueLoop — تصفية العهدة بصوتك">
 <meta property="og:description" content="سجّل فواتير العهدة بالكلام وطلّع فورم Expenses Report على Excel. افتح اللينك وضيفه على الشاشة الرئيسية.">
 <meta property="og:url" content="https://elsaiedharfoush14.github.io/uues-petty-cash/">
 <meta property="og:image" content="https://elsaiedharfoush14.github.io/uues-petty-cash/og-image.png">
@@ -20,11 +20,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="عهدة UUES">
+<meta name="apple-mobile-web-app-title" content="عهدة TrueLoop">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <script>try{var t=localStorage.getItem('uues_theme');if(t==='light'||t==='dark')document.documentElement.dataset.theme=t}catch(e){}</script>
 <style>
-html,body{touch-action:manipulation}   /* no double-tap zoom */
+html,body{touch-action:manipulation;overscroll-behavior-y:none}   /* no double-tap zoom; no bounce at the page end (iPhone moved the bottom bar up) */
 input,select,textarea{font-size:max(16px,1em)}   /* < 16px makes iPhone zoom in on focus */
 /* Layout: single mobile column — ledger list -> custody sheet with a quick-add strip and a sticky total bar. */
 :root{
@@ -635,8 +635,8 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
 </head>
 <body>
 <div class="splash" id="splash" role="presentation">
-  <div class="spCard"><img src="logo-full.png" alt="United Utilities Water &amp; Power"></div>
-  <div class="spTitle" id="spTitle">عهدة UUES</div>
+  <div class="spCard"><img src="logo-full.png" alt="TrueLoop"></div>
+  <div class="spTitle" id="spTitle">عهدة TrueLoop</div>
   <div class="spLine" id="spLine">سجّل عهدتك بصوتك… والباقي علينا</div>
   <div class="spSub" id="spSub">قول المشروع والتاريخ والفواتير، والتطبيق يحسب الأيام والوجبات والرصيد، ويطلّعلك فورم Excel جاهز في ثواني.</div>
   <div class="spDots"><i></i><i></i><i></i></div>
@@ -645,7 +645,7 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
 <script>
 /* opening screen: once per app launch, tap to skip */
 (function(){var s=document.getElementById('splash');try{if(sessionStorage.getItem('uues_sp')){s.remove();return}sessionStorage.setItem('uues_sp','1')}catch(e){}
-  try{if(localStorage.getItem('uues_lang')==='en'){document.getElementById('spTitle').textContent='UUES Petty Cash';
+  try{if(localStorage.getItem('uues_lang')==='en'){document.getElementById('spTitle').textContent='TrueLoop Petty Cash';
     document.getElementById('spLine').textContent='Say it. We’ll do the rest.';
     document.getElementById('spSub').textContent='Tell it the project, dates and invoices — it counts the days, meals and your balance, and hands you a ready Excel form in seconds.';document.getElementById('spBy').textContent='Designed & built by Eng. Elsayed Harfoush';s.dir='ltr'}}catch(e){}
   var gone=false,hide=function(){if(gone)return;gone=true;s.classList.add('out');setTimeout(function(){s.remove()},450)};
@@ -653,8 +653,8 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
 </script>
 <div class="wrap" id="app">
   <header class="top">
-    <span class="logoTile"><img id="logo" src="logo-mark.png" alt="UUES"></span>
-    <div class="tt"><h1>عهدة UUES</h1><div class="sub">أهلاً، <span id="empName">—</span></div></div>
+    <span class="logoTile"><img id="logo" src="logo-mark.png" alt="TrueLoop"></span>
+    <div class="tt"><h1>عهدة TrueLoop</h1><div class="sub">أهلاً، <span id="empName">—</span></div></div>
     <button class="iconBtn langBtn" id="langBtn" type="button" aria-label="اللغة" title="اللغة" data-noi18n>EN</button>
     <button class="iconBtn" id="nameEdit" type="button" aria-label="تغيير الاسم" title="تغيير الاسم">✎</button>
   </header>
@@ -662,7 +662,7 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
   <!-- TAB: HOME (summary) -->
   <section id="home" class="page">
     <div class="welcome" id="installBox" hidden>
-      <div class="wTop"><img src="icon-192.png" alt=""><div class="wT"><b>ثبّت «عهدة UUES» على موبايلك</b><small>يفتح من الشاشة الرئيسية زي أي أبلكيشن، ويشتغل من غير نت</small></div>
+      <div class="wTop"><img src="icon-192.png" alt=""><div class="wT"><b>ثبّت «عهدة TrueLoop» على موبايلك</b><small>يفتح من الشاشة الرئيسية زي أي أبلكيشن، ويشتغل من غير نت</small></div>
         <button class="x" id="installX" type="button" aria-label="إخفاء">×</button></div>
       <ol class="wSteps" id="installSteps"></ol>
       <button class="btn primary big" id="installBtn" type="button" hidden>📲 ثبّت التطبيق</button>
@@ -740,8 +740,8 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
   <!-- TAB: ABOUT -->
   <section id="aboutView" class="page" hidden>
     <div class="aboutHero">
-      <span class="aLogo"><img src="logo-full.png" alt="United Utilities Water &amp; Power"></span>
-      <h2>عهدة UUES</h2>
+      <span class="aLogo"><img src="logo-full.png" alt="TrueLoop"></span>
+      <h2>عهدة TrueLoop</h2>
       <p class="tagline">سجّل عهدتك بصوتك… والباقي علينا</p>
       <p>تصفية العهدة بصوتك — من الكلام لفورم Excel</p>
       <span class="verPill">الإصدار <b class="num" id="verTxt"></b></span>
@@ -787,6 +787,7 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
     <div class="panel">
       <strong>آخر التحديثات</strong>
       <ul class="log">
+        <li><b class="num">2026.12.05</b><span>🎨 التطبيق بقى باسم ولوجو TrueLoop، بصور حادة على كل المقاسات. والشريط اللي تحت بقى ثابت في آخر الشاشة على الآيفون. فورم العهدة والإكسل زي ما هما.</span></li>
         <li><b class="num">2026.11.16</b><span>🌙 اختار شكل التطبيق: فاتح أو غامق أو تلقائي زي الموبايل (من «عن التطبيق»). ملف العهدة بيفضل أبيض زي ما هو.</span></li>
         <li><b class="num">2026.11.15</b><span>📸 صور الفواتير بأعلى جودة: الصورة بتتحفظ بدقتها الكاملة (12 ميجا)، زرار «📸 كاميرا الموبايل» بيفتح كاميرا الموبايل نفسها، والصور في ملف العهدة أوضح.</span></li>
         <li><b class="num">2026.11.15</b><span>📎 فاتورة الـ PDF بتتحط بنفس عدد صفحاتها ونفس مقاسها في ملف العهدة (من غير دمج ولا تصغير)، وزرار 📄 بتاع الفاتورة القديمة بيفتح الملفات زي الفاتورة الجديدة.</span></li>
@@ -932,11 +933,11 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
   <button class="btn primary big" id="bkNow" type="button">💾 احفظ النسخة</button><button class="gaSkip" id="bkLater" type="button">بعدين</button></div></div>
 <div class="getApp" id="getApp" hidden><div class="gaCard">
   <img class="gaIcon" src="icon-192.png" alt="">
-  <h2>عهدة UUES</h2>
+  <h2>عهدة TrueLoop</h2>
   <p class="gaTag">سجّل عهدتك بصوتك… والباقي علينا</p>
   <p class="gaSub">ضيف التطبيق على موبايلك وافتحه زي أي أبلكيشن، ويشتغل من غير نت.</p>
   <button class="btn primary big gaBtn" id="gaBtn" type="button">📲 ضيفه على الشاشة الرئيسية</button>
-  <div class="gaOk" id="gaOk" hidden>✓ اتثبّت — افتح «عهدة UUES» من الشاشة الرئيسية</div>
+  <div class="gaOk" id="gaOk" hidden>✓ اتثبّت — افتح «عهدة TrueLoop» من الشاشة الرئيسية</div>
   <ol class="wSteps" id="gaSteps" hidden></ol>
   <img class="qrImg" id="gaQr" src="qr-install.png" alt="QR" hidden>
   <button class="btn" id="gaCopy" type="button" hidden>📋 انسخ اللينك</button>
@@ -1008,11 +1009,11 @@ const EN={
  'دوس «💾 احفظ النسخة».':'Tap «💾 Save the backup».','💾 احفظ النسخة':'💾 Save the backup','بعدين':'Later','تاريخ الفاتورة (اختياري)':'Invoice date (optional)',
  '📲 باركود التطبيق':'📲 App QR code','خلي زميلك يصوّر الكود ده بكاميرا الموبايل — هيفتح له صفحة فيها زرار يضيف التطبيق على الشاشة الرئيسية.':'Let a colleague scan this code with the phone camera — it opens a page with a button to add the app to the home screen.',
  '📤 شارك / اطبع الباركود':'📤 Share / print the QR code','ضيف التطبيق على موبايلك وافتحه زي أي أبلكيشن، ويشتغل من غير نت.':'Add the app to your phone, open it like any app — it works offline.',
- '📲 ضيفه على الشاشة الرئيسية':'📲 Add it to the home screen','✓ اتثبّت — افتح «عهدة UUES» من الشاشة الرئيسية':'✓ Installed — open «UUES Petty Cash» from your home screen',
+ '📲 ضيفه على الشاشة الرئيسية':'📲 Add it to the home screen','✓ اتثبّت — افتح «عهدة TrueLoop» من الشاشة الرئيسية':'✓ Installed — open «TrueLoop Petty Cash» from your home screen',
  '📋 انسخ اللينك':'📋 Copy the link','كمّل من المتصفح':'Continue in the browser',
  '👁️ عرض':'👁️ View','📤 شارك':'📤 Share','🖨️ اطبع / PDF':'🖨️ Print / PDF','⬇️ حفظ':'⬇️ Save','✕ إغلاق':'✕ Close',
- 'عهدة UUES':'UUES Petty Cash','أهلاً،':'Hi,','تغيير الاسم':'Change name','اكتب اسمك':'enter your name',
- 'ثبّت «عهدة UUES» على موبايلك':'Install «UUES Petty Cash» on your phone','يفتح من الشاشة الرئيسية زي أي أبلكيشن، ويشتغل من غير نت':'Opens from your home screen like any app, and works offline',
+ 'عهدة TrueLoop':'TrueLoop Petty Cash','أهلاً،':'Hi,','تغيير الاسم':'Change name','اكتب اسمك':'enter your name',
+ 'ثبّت «عهدة TrueLoop» على موبايلك':'Install «TrueLoop Petty Cash» on your phone','يفتح من الشاشة الرئيسية زي أي أبلكيشن، ويشتغل من غير نت':'Opens from your home screen like any app, and works offline',
  'إخفاء':'Hide','📲 ثبّت التطبيق':'📲 Install the app','أهلاً بيك 👋':'Welcome 👋',
  'اكتب اسمك بالإنجليزي زي ما هيتكتب في فورم العهدة (Employee Name).':'Type your name in English as it should appear on the expenses form (Employee Name).',
  'حفظ':'Save','إجمالي السنة':'Year total','لا توجد عهد بعد':'No custodies yet','سجّل عهدة جديدة':'New custody','بصوتك أو بالكتابة':'By voice or by typing',
@@ -1062,7 +1063,7 @@ const EN={
  'قول العهدة بصوتك':'Say your custody','المشروع والتاريخ والفواتير في جملة واحدة — زي ما بتحكيها لزميلك.':'Project, dates and invoices in one sentence — just like telling a colleague.',
  'راجع بلمسة':'Review in a tap','التطبيق بيرتب الفواتير ويحسب الأيام والوجبات. أي رقم تقدر تعدّله بلمسة.':'The app sorts the invoices and counts days and meals. Fix any number with a tap.',
  'طلّع Excel وتابع رصيدك':'Export Excel, track your balance','فورم UUES Expenses Report جاهز للحسابات، وتعرف دايماً ليك ولا عليك.':'A ready UUES Expenses Report for accounts — and you always know who owes whom.',
- 'المظهر':'Appearance','🌗 تلقائي':'🌗 Auto','☀️ فاتح':'☀️ Light','🌙 غامق':'🌙 Dark','🌙 اختار شكل التطبيق: فاتح أو غامق أو تلقائي زي الموبايل (من «عن التطبيق»). ملف العهدة بيفضل أبيض زي ما هو.':'🌙 Choose the app look: light, dark or auto like the phone (in «About»). The custody file stays white as before.',
+ '🎨 التطبيق بقى باسم ولوجو TrueLoop، بصور حادة على كل المقاسات. والشريط اللي تحت بقى ثابت في آخر الشاشة على الآيفون. فورم العهدة والإكسل زي ما هما.':'🎨 The app now carries the TrueLoop name and logo, sharp at every size. The bottom bar now stays at the bottom of the screen on iPhone. The custody form and Excel are unchanged.','المظهر':'Appearance','🌗 تلقائي':'🌗 Auto','☀️ فاتح':'☀️ Light','🌙 غامق':'🌙 Dark','🌙 اختار شكل التطبيق: فاتح أو غامق أو تلقائي زي الموبايل (من «عن التطبيق»). ملف العهدة بيفضل أبيض زي ما هو.':'🌙 Choose the app look: light, dark or auto like the phone (in «About»). The custody file stays white as before.',
  'تخطي':'Skip','التالي':'Next','السكن':'Lodging','المواصلات':'Transport','متنوع':'Misc.','دوّر بالمشروع أو الكود أو الرقم…':'Search by project, code or number…',
  'آخر التحديثات':'What’s new','🧾 قارئ الفواتير بقى بيفهم الفاتورة: بيعرف الإجمالي شامل الضريبة من الكلام اللي جنبه وحسبة الضريبة (مش أكبر رقم)، وبيعرف نوعها (بنزين، فندق، تاكسي…) — ولو مش متأكد بيقولك تختار الرقم الصح.':'🧾 The receipt reader now understands the receipt: it finds the total incl. VAT from the words next to it and the VAT maths (not just the biggest figure), and knows its type (fuel, hotel, taxi…) — if unsure it asks you to tap the right number.','🔒 الصفحة بقت ثابتة من غير زوم، وشريط الإجمالي فاضل تحت. وزرار 📄 جنب أي فاتورة قديمة بيفتح كاميرا السكان.':'🔒 The page no longer zooms and the total bar stays at the bottom. The 📄 button next to any old invoice opens the scan camera.','➕ صفحة كمان':'➕ Add page','حذف الصفحة دي':'Delete this page','🎯 الكاميرا بقت بتلقط حرف الورقة نفسه: بتشتغل على ترابيزة بيضا أو خشب، ولو إيدك ماسكة الفاتورة.':'🎯 The camera now finds the paper edges themselves: works on a white or wooden table, even with your hand holding the receipt.','📸 كاميرا سكان جوه التطبيق زي واتساب: بتحوّط الفاتورة بإطار وتصوّر لوحدها (أو يدوي)، واختيار أبيض وأسود أو ألوان.':'📸 In-app scan camera like WhatsApp: it outlines the receipt and shoots by itself (or manually), black & white or colour.','📄 السكان بقى أنضف: بيشيل الظل، الورقة بيضا والكلام أوضح وبدقة أعلى — وزرار 📷 بتاع الفاتورة القديمة بيعدّي على السكان كمان.':'📄 Cleaner scans: shadows removed, white paper, sharper text at higher resolution — and an existing invoice’s 📷 button uses the scanner too.','📄 ماسح مستندات: التطبيق بيلاقي أطراف الفاتورة لوحده، بيعدّلها لو متصوّرة مايلة ويخلّيها أوضح زي السكانر.':'📄 Document scanner: the app finds the receipt edges, straightens a tilted photo and cleans it like a scanner.','📋 الصق الفاتورة على طول من واتساب (نسخ ← لصق)، وفواتير الـ PDF بتتقري وتتحط في الملف زي الصور.':'📋 Paste a receipt straight from WhatsApp (Copy → Paste), and PDF receipts are read and added to the file like photos.','📷 صوّر الفواتير ورا بعض — كل فاتورة بتاخد رقم، وتتحط مترقمة بعد الفورم في ملف PDF واحد تبعته مرة واحدة.':'📷 Snap receipts one after another — each gets a number and goes, numbered, after the form in ONE PDF file you send at once.','✍️ توقيعك على الفورم، 🧾 صور الفواتير بعد الفورم في الـ PDF، 📅 تاريخ لكل فاتورة («بنزين 110 يوم 3»)، 📷 صوّر الفاتورة والتطبيق يقراها، 💾 نسخة احتياطية كل أسبوع بدوسة.':'✍️ Your signature on the form, 🧾 receipt photos after the form in the PDF, 📅 a date per invoice («fuel 110 day 3»), 📷 snap a receipt and the app reads it, 💾 one-tap weekly backup.','📲 باركود للتطبيق: زميلك يصوّره ويضيف التطبيق بزرار واحد — واللوجو بقى ملوّن في الطباعة والـ Excel.':'📲 App QR code: a colleague scans it and adds the app with one button — and the logo is now in colour in print and Excel.','👁️ عرض العهدة كصورة واضحة A4 — شاركها واتساب أو اطبعها على طول، والـ PDF بقى مظبوط على ورقة A4 في أي موبايل.':'👁️ View a custody as a sharp A4 picture — share it on WhatsApp or print it right away; PDF now fits A4 on every phone.','تحليل المصروفات بالشهور والأنواع، بحث في العهد، وتنبيهات للعهد المتأخرة والنسخة الاحتياطية.':'Spending insights by month and type, custody search, and reminders for late custodies and backups.',
  'رصيد العهدة: المستلم والمصروف، ومدين أو دائن — ونسخة إنجليزي كاملة.':'Cash balance: received vs. spent, debit or credit — plus a full English version.',
@@ -1089,7 +1090,7 @@ function i18nNode(n){
 }
 function setLang(l){try{localStorage.setItem('uues_lang',l)}catch(e){}location.reload()}
 if(LANG==='en'){
-  document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='UUES Petty Cash';
+  document.documentElement.lang='en';document.documentElement.dir='ltr';document.title='TrueLoop Petty Cash';
   ['sayTxt','voiceTxt'].forEach(id=>$(id).setAttribute('dir','auto'));
   i18nNode(document.body);
   new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')i18nNode(m.target);else m.addedNodes.forEach(i18nNode)}))
@@ -1729,12 +1730,12 @@ $('askBtn').onclick=()=>{buzz(); const amt=+String(MAIL.ask).replace(/[^\d.]/g,'
     ()=>toast(tr('📋 طلب العهدة اتنسخ — Outlook ← Reply All ← لصق','📋 Request copied — Outlook → Reply All → Paste')))};
 /* ---------- 📲 install QR (qr-install.png → …/?i=1): an A4 poster to share or print ---------- */
 async function qrPosterCanvas(){
-  const [logo,qr]=await Promise.all([loadImg(LOGO),loadImg('qr-install.png')]), inner=A4.w-2*A4.m;
+  const [logo,qr]=await Promise.all([loadImg('logo-full.png'),loadImg('qr-install.png')]), inner=A4.w-2*A4.m;
   const center=(g,s,y,pt,bold,color)=>{g.font=`${bold?'bold ':''}${pt*PT*PX}px ${F_AR}`;g.fillStyle=color||'#000';g.direction=HAS_AR(s)?'rtl':'ltr';
     g.textAlign='left';g.textBaseline='alphabetic';g.fillText(s,(inner*PX-g.measureText(s).width)/2,y*PX)};
   return layPage([{h:A4.h-2*A4.m,draw(g){
-    if(logo){const h=30,w=logo.naturalWidth/logo.naturalHeight*h;g.drawImage(logo,(inner-w)/2*PX,4*PX,w*PX,h*PX)}
-    center(g,'عهدة UUES',50,34,1); center(g,'UUES Petty Cash',60,16,0,'#333'); center(g,'سجّل عهدتك بصوتك… والباقي علينا',72,15,1);
+    if(logo){const h=24,w=logo.naturalWidth/logo.naturalHeight*h;g.drawImage(logo,(inner-w)/2*PX,4*PX,w*PX,h*PX)}
+    center(g,'عهدة TrueLoop',50,34,1); center(g,'TrueLoop Petty Cash',60,16,0,'#333'); center(g,'سجّل عهدتك بصوتك… والباقي علينا',72,15,1);
     if(qr){const q=120;g.imageSmoothingEnabled=false;g.drawImage(qr,(inner-q)/2*PX,80*PX,q*PX,q*PX);g.imageSmoothingEnabled=true}
     center(g,'صوّر الكود بكاميرا الموبايل',216,19,1);
     center(g,'هيفتح لك صفحة فيها زرار «ضيفه على الشاشة الرئيسية»',227,13);
@@ -1742,7 +1743,7 @@ async function qrPosterCanvas(){
     center(g,APP_URL.replace(/^https:\/\//,''),250,11,0,'#333');
     center(g,'تصميم وتطوير م. السيد حرفوش',272,10,0,'#555')}}]);
 }
-$('qrShare').onclick=()=>{buzz();openPreview([qrPosterCanvas],'UUES_Petty_Cash_QR')};
+$('qrShare').onclick=()=>{buzz();openPreview([qrPosterCanvas],'TrueLoop_Petty_Cash_QR')};
 
 /* ---------- persistence ---------- */
 const chains={};
@@ -2049,6 +2050,13 @@ async function showPhPage(){
 /* 🔒 no zoom: block pinch (iPhone gesture events + 2-finger moves), double-tap via touch-action; the receipt viewer keeps its own zoom */
 ['gesturestart','gesturechange','gestureend'].forEach(t=>document.addEventListener(t,e=>{if(!e.target.closest||!e.target.closest('#viewer'))e.preventDefault()},{passive:false}));
 document.addEventListener('touchmove',e=>{if(e.touches.length>1&&!(e.target.closest&&e.target.closest('#viewer')))e.preventDefault()},{passive:false});
+/* iPhone: the bottom bars (tabs, «الإجمالي») sometimes float up to the middle when the page reaches its end — pin them to the bottom of what is on the screen.
+   Not while typing (the keyboard owns the screen bottom then). */
+(function(){const vv=window.visualViewport;if(!vv)return;
+  const fix=()=>{const a=document.activeElement,typing=a&&/^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName);
+    const d=typing?0:Math.round(vv.offsetTop+vv.height-window.innerHeight),t=d&&Math.abs(d)<window.innerHeight?`translateY(${d}px)`:'';
+    document.querySelectorAll('.tabbar,.bar').forEach(b=>{if(b.style.transform!==t)b.style.transform=t})};
+  vv.addEventListener('resize',fix);vv.addEventListener('scroll',fix);addEventListener('scroll',fix,{passive:true});addEventListener('focusout',()=>setTimeout(fix,300))})();
 /* 📄 a photo for an invoice already in the list: the same live scan camera as a new invoice (picker as fallback) */
 async function phCapture(){
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){$('phFile').click();return}
@@ -3052,13 +3060,13 @@ function stepsFor(){
   const en=LANG==='en';
   if(INAPP) return en?['The link opened inside another app (WhatsApp / Facebook…).',IOS?'Tap ⋯ or the compass icon and choose <bdi>Open in Safari</bdi>.':'Tap ⋮ and choose <bdi>Open in Chrome</bdi>.','Then tap the install button again.']
     :['اللينك مفتوح جوه تطبيق تاني (واتساب / فيسبوك…).',IOS?'دوس ⋯ أو أيقونة البوصلة واختار <bdi>Open in Safari</bdi>.':'دوس ⋮ فوق واختار <bdi>Open in Chrome</bdi>.','وبعدين دوس زرار التثبيت تاني.'];
-  if(deferredInstall) return en?['Tap «📲 Install the app».','Confirm <bdi>Install</bdi>.','Open «UUES Petty Cash» from your home screen.']:['دوس «📲 ثبّت التطبيق».','وافق على <bdi>Install</bdi>.','افتح «عهدة UUES» من الشاشة الرئيسية.'];
-  if(IOS_OTHER) return en?['Tap the share button ⬆️ next to the address bar.','Choose <bdi>Add to Home Screen</bdi>.','Open «UUES Petty Cash» from your home screen.']
-    :['دوس زرار المشاركة ⬆️ جنب العنوان فوق.','اختار «إضافة إلى الشاشة الرئيسية» <bdi>Add to Home Screen</bdi>.','افتح «عهدة UUES» من الشاشة الرئيسية.'];
+  if(deferredInstall) return en?['Tap «📲 Install the app».','Confirm <bdi>Install</bdi>.','Open «TrueLoop Petty Cash» from your home screen.']:['دوس «📲 ثبّت التطبيق».','وافق على <bdi>Install</bdi>.','افتح «عهدة TrueLoop» من الشاشة الرئيسية.'];
+  if(IOS_OTHER) return en?['Tap the share button ⬆️ next to the address bar.','Choose <bdi>Add to Home Screen</bdi>.','Open «TrueLoop Petty Cash» from your home screen.']
+    :['دوس زرار المشاركة ⬆️ جنب العنوان فوق.','اختار «إضافة إلى الشاشة الرئيسية» <bdi>Add to Home Screen</bdi>.','افتح «عهدة TrueLoop» من الشاشة الرئيسية.'];
   if(IOS) return en?['Tap the share button ⬆️ at the bottom of Safari (if you don’t see it, tap ⋯ first).','Choose <bdi>Add to Home Screen</bdi>.','Tap <bdi>Add</bdi> — the icon appears on your home screen.']
     :['دوس زرار المشاركة ⬆️ تحت في Safari (لو مش ظاهر دوس ⋯ الأول).','اختار «إضافة إلى الشاشة الرئيسية» <bdi>Add to Home Screen</bdi>.','دوس «إضافة» <bdi>Add</bdi> — وهتلاقي الأيقونة على الشاشة.'];
-  if(ANDROID) return en?['Tap ⋮ at the top right of Chrome.','Choose <bdi>Install app</bdi> or <bdi>Add to Home screen</bdi>.','Open «UUES Petty Cash» from your home screen.']
-    :['دوس ⋮ فوق على اليمين في Chrome.','اختار <bdi>Install app</bdi> أو <bdi>Add to Home screen</bdi>.','افتح «عهدة UUES» من الشاشة الرئيسية.'];
+  if(ANDROID) return en?['Tap ⋮ at the top right of Chrome.','Choose <bdi>Install app</bdi> or <bdi>Add to Home screen</bdi>.','Open «TrueLoop Petty Cash» from your home screen.']
+    :['دوس ⋮ فوق على اليمين في Chrome.','اختار <bdi>Install app</bdi> أو <bdi>Add to Home screen</bdi>.','افتح «عهدة TrueLoop» من الشاشة الرئيسية.'];
   return en?['Scan the code with your phone camera.','Then tap the install button on the page that opens.']:['صوّر الكود ده بكاميرا الموبايل.','وبعدين دوس زرار التثبيت في الصفحة اللي هتفتح.'];
 }
 const fillSteps=L=>{L.innerHTML='';stepsFor().forEach(s=>{const li=document.createElement('li');li.innerHTML='<span>'+s+'</span>';L.appendChild(li)})};
@@ -3107,14 +3115,14 @@ $('bkNow').onclick=()=>{$('bkOv').hidden=true;$('bkBtn').click()};
 $('bkLater').onclick=()=>{$('bkOv').hidden=true;try{localStorage.setItem('uues_bk_snooze',todayISO())}catch(e){}};
 /* «📤 ابعت لزميل»: phone share sheet (WhatsApp…) with a ready message and the link */
 const APP_URL='https://elsaiedharfoush14.github.io/uues-petty-cash/';
-const SHARE_TXT=tr('عهدة UUES 📋\nسجّل فواتير العهدة بصوتك، والتطبيق يحسب الأيام والوجبات ويطلّع فورم Expenses Report على Excel.\nافتح اللينك وضيفه على الشاشة الرئيسية:','UUES Petty Cash 📋\nRecord your custody invoices by voice — the app counts days and meals and exports the Expenses Report form to Excel.\nOpen the link and add it to your home screen:');
+const SHARE_TXT=tr('عهدة TrueLoop 📋\nسجّل فواتير العهدة بصوتك، والتطبيق يحسب الأيام والوجبات ويطلّع فورم Expenses Report على Excel.\nافتح اللينك وضيفه على الشاشة الرئيسية:','TrueLoop Petty Cash 📋\nRecord your custody invoices by voice — the app counts days and meals and exports the Expenses Report form to Excel.\nOpen the link and add it to your home screen:');
 $('shBtn').onclick=async()=>{
-  try{if(navigator.share){await navigator.share({title:'عهدة UUES',text:SHARE_TXT,url:APP_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
+  try{if(navigator.share){await navigator.share({title:'عهدة TrueLoop',text:SHARE_TXT,url:APP_URL});return}}catch(e){if(e&&e.name==='AbortError')return}
   open('https://wa.me/?text='+encodeURIComponent(SHARE_TXT+'\n'+APP_URL),'_blank');
 };
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- quick update: version.json is never cached; a newer one shows a bar, one tap reloads ---------- */
-const APP_VER='2026.11.16.1';
+const APP_VER='2026.12.05.1';
 $('verTxt').textContent=APP_VER;
 /* update = check the internet first, then let the new service worker take over; the saved copy is NOT deleted
    (deleting it and then losing the connection left Safari with «FetchEvent.respondWith … Returned response is null»);
