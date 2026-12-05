@@ -601,6 +601,7 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
 .gaBtn{font-size:17px;padding:16px}
 .gaOk{background:var(--ok);color:#fff;border-radius:12px;padding:14px;font-weight:700}
 .gaCard .wSteps{text-align:start}
+.mvNote{background:#fff6d6;color:#5a4300!important;border-radius:12px;padding:10px 12px;text-align:start;line-height:1.6}.mvNote b{font-size:inherit}.mvNote bdi{direction:ltr;unicode-bidi:isolate;font-size:12px;word-break:break-all}
 .gaSkip{background:none;border:0;color:var(--muted);text-decoration:underline;font:inherit;font-size:14px;padding:6px}
 .gaArrow{position:fixed;left:50%;bottom:calc(4px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);font-size:46px;z-index:131;animation:gaB 1s ease-in-out infinite;filter:drop-shadow(0 2px 6px rgba(0,0,0,.5))}
 .gaArrow.top{top:calc(4px + env(safe-area-inset-top,0px));bottom:auto}
@@ -933,7 +934,7 @@ html[dir=ltr] .card::before{border-radius:4px 0 0 4px}
   <ol class="wSteps"><li><span>دوس «💾 احفظ النسخة».</span></li><li><span id="bkStep2"></span></li></ol>
   <button class="btn primary big" id="bkNow" type="button">💾 احفظ النسخة</button><button class="gaSkip" id="bkLater" type="button">بعدين</button></div></div>
 <div class="viewer bkOv" id="mvOv" hidden><div class="bkCard"><div class="bkIco">📲</div><b id="mvT"></b><p id="mvP"></p><ol class="wSteps" id="mvSteps"></ol>
-  <button class="btn primary big" id="mvSave" type="button"></button><button class="btn big" id="mvOpen" type="button"></button><button class="gaSkip" id="mvLater" type="button">بعدين</button></div></div>
+  <button class="btn primary big" id="mvSave" type="button"></button><button class="btn big" id="mvOpen" type="button"></button><p class="mvNote" id="mvNote" hidden></p><button class="gaSkip" id="mvLater" type="button">بعدين</button></div></div>
 <div class="getApp" id="getApp" hidden><div class="gaCard">
   <img class="gaIcon" src="icon-192.png" alt="">
   <h2>عهدة TrueLoop</h2>
@@ -3135,7 +3136,7 @@ function mvShow(){
   $('mvT').textContent=tr('انقل للأيقونة الجديدة','Move to the new icon');
   $('mvP').textContent=tr('الآيفون مش بيغيّر أيقونة أو اسم تطبيق متثبّت أبداً — دي قاعدة أبل لكل المواقع. وكل أيقونة ليها بياناتها لوحدها، فهننقل عهدك بملف واحد:','iPhone never changes the icon or name of an installed app — Apple\'s rule for every website. Each icon keeps its own data, so we move your custodies with one file:');
   $('mvSteps').innerHTML=[tr('دوس «💾 احفظ ملف النقل» ← اختار «حفظ في الملفات» <bdi>Save to Files</bdi>.','Tap «💾 Save the move file» → <bdi>Save to Files</bdi>.'),
-    tr('دوس «🌐 افتح في Safari» ← زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» <bdi>Add to Home Screen</bdi>.','Tap «🌐 Open in Safari» → Share → <bdi>Add to Home Screen</bdi>.'),
+    tr('دوس «🌐 افتح في Safari» (لو فتح التطبيق تاني: افتح Safari بنفسك والصق اللينك في خانة العنوان — بيتنسخ لوحده) ← زرار المشاركة ← «إضافة إلى الشاشة الرئيسية» <bdi>Add to Home Screen</bdi>.','Tap «🌐 Open in Safari» (if the app opens again: open Safari yourself and paste the link in the address bar — it is copied for you) → Share → <bdi>Add to Home Screen</bdi>.'),
     tr('افتح أيقونة TrueLoop الجديدة ← «📥 رجّع ملف النقل» ← اختار الملف.','Open the new TrueLoop icon → «📥 Restore the move file» → pick the file.'),
     tr('لما تشوف عهدك وصورها في الجديدة، امسح الأيقونة القديمة (مش قبل كده).','When your custodies and photos show in the new one, delete the old icon (not before).')].map(t=>'<li><span>'+t+'</span></li>').join('');
   $('mvSave').textContent=tr('💾 احفظ ملف النقل','💾 Save the move file');$('mvOpen').textContent=tr('🌐 افتح في Safari','🌐 Open in Safari');
@@ -3150,8 +3151,15 @@ $('mvSave').onclick=async()=>{toast(tr('بجهّز الملف…','Preparing the
   try{const b=await mvPack();await saveFile(`TrueLoop_Ohda_Move_${todayISO()}.json`,b,'application/json');
     try{localStorage.setItem('uues_moved',String(Date.now()));localStorage.setItem('uues_bk',String(Date.now()))}catch(e){}renderAlerts()}
   catch(e){toast(tr('الملف ما اتعملش — جرّب تاني','The file was not made — try again'))}};
-$('mvOpen').onclick=()=>{window.open(APP_URL+'?i=1','_blank')};
-$('mvLater').onclick=()=>{$('mvOv').hidden=true};
+/* inside an installed iPhone app every link to our own site opens in the app itself (he saw it 2026-12-05) → copy the link, try Safari's own
+   x-safari-https: scheme (undocumented, works on recent iOS), and if the app is still on screen 1.5 s later tell him to paste it in Safari himself */
+$('mvOpen').onclick=()=>{const u=APP_URL+'?i=1';try{navigator.clipboard.writeText(u).catch(()=>{})}catch(e){}
+  const n=$('mvNote');n.hidden=true;
+  if(!standalone){window.open(u,'_blank');return}
+  location.href='x-safari-'+u;
+  setTimeout(()=>{if(document.visibilityState!=='visible')return;
+    n.innerHTML=tr('Safari ما اتفتحش من هنا. اللينك اتنسخ: اقفل التطبيق ← افتح <b>Safari</b> ← دوس على خانة العنوان ← «لصق وانتقال» ← زرار المشاركة ← «إضافة إلى الشاشة الرئيسية».<br><bdi>','Safari did not open from here. The link is copied: close the app → open <b>Safari</b> → tap the address bar → «Paste and Go» → Share → «Add to Home Screen».<br><bdi>')+u+'</bdi>';n.hidden=false},1500)};
+$('mvLater').onclick=()=>{$('mvOv').hidden=true;$('mvNote').hidden=true};
 async function mvRestore(f){
   const h=await f.slice(0,32).text(), m=h.match(/^TLMOVE1 (\d+)\n/); if(!m) return false;
   const st=m[0].length+(+m[1]), d=JSON.parse(await f.slice(m[0].length,st).text());
@@ -3172,7 +3180,7 @@ $('shBtn').onclick=async()=>{
 };
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- quick update: version.json is never cached; a newer one shows a bar, one tap reloads ---------- */
-const APP_VER='2026.12.05.2';
+const APP_VER='2026.12.05.3';
 $('verTxt').textContent=APP_VER;
 /* update = check the internet first, then let the new service worker take over; the saved copy is NOT deleted
    (deleting it and then losing the connection left Safari with «FetchEvent.respondWith … Returned response is null»);

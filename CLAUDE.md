@@ -24,6 +24,9 @@ this repo, so GitHub is the single source of truth — never leave work only in 
   إيه», show him the latest lines as a numbered list; when he picks one, continue that work.
 
 ## Status
+- **v2026.12.05.3** (2026-12-05): he said «🌐 افتح في Safari» just reopened the app (an installed iPhone app opens its own site's links
+  inside itself). Now: link copied to the clipboard + `location.href='x-safari-'+url` (Safari's own scheme, undocumented); if the app is
+  still visible 1.5 s later, a yellow note `#mvNote` says: close the app → Safari → paste in the address bar → Share → Add to Home Screen.
 - **v2026.12.05.2** (2026-12-05, LIVE with .1): .1 = TrueLoop name + logos + bottom bar pin.
   .2 = iPhone never changes an installed home-screen icon / name (Apple), Android Chrome only via ⋮ «Review app update» (user confirms;
   icon URLs now `?v=2` so Chrome refetches). So the OLD icon (iPhone, standalone, had data when this version arrived → `uues_icon='old'`)
