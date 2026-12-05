@@ -24,7 +24,7 @@ this repo, so GitHub is the single source of truth — never leave work only in 
   إيه», show him the latest lines as a numbered list; when he picks one, continue that work.
 
 ## Status
-- **v2026.12.05.2** (2026-12-05, committed LOCALLY with .1, push waits for his yes): .1 = TrueLoop name + logos + bottom bar pin.
+- **v2026.12.05.2** (2026-12-05, LIVE with .1): .1 = TrueLoop name + logos + bottom bar pin.
   .2 = iPhone never changes an installed home-screen icon / name (Apple), Android Chrome only via ⋮ «Review app update» (user confirms;
   icon URLs now `?v=2` so Chrome refetches). So the OLD icon (iPhone, standalone, had data when this version arrived → `uues_icon='old'`)
   shows a card «📲 انقل» → `mvPack()` = ONE file `TrueLoop_Ohda_Move_<date>.json` = `TLMOVE1 <len>
