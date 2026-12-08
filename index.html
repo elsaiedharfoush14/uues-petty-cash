@@ -2343,10 +2343,10 @@ async function ocrStart(file){
   else try{r=readReceipt(pdfText.replace(/\s/g,'').length>15?pdfText:await ocrRead(blob))}catch(e){ok=false}
   ocrP=null;
   st.textContent=!ok?tr('ما قدرتش أقرا الصورة (أول مرة محتاج نت) — اكتب المبلغ بإيدك، والصورة هتتحفظ مع الفاتورة.','Could not read the photo (the first time needs internet) — type the amount; the photo is kept with the invoice.')
-    :r.amount?(()=>{const ty=TYPES.find(x=>x.k===r.type)||{k:r.type,ar:r.type}, fr=r.merchant?tr(` من ${r.merchant}`,` from ${r.merchant}`):'';
-      return r.qr?tr(`✅ دي فاتورة ${ty.ar}${fr} — الإجمالي شامل الضريبة ${fmt(r.amount)} (من كود الـ QR بتاع الفاتورة، مظبوط بالهللة). راجعها:`,`✅ This is a ${ty.k} receipt${fr} — total incl. VAT ${fmt(r.amount)} (from the invoice QR code, exact). Check it:`)
-        :r.sure?tr(`دي فاتورة ${ty.ar}${fr} — الإجمالي شامل الضريبة ${fmt(r.amount)}. راجعها:`,`This is a ${ty.k} receipt${fr} — total incl. VAT ${fmt(r.amount)}. Check it:`)
-        :tr(`دي فاتورة ${ty.ar}${fr} — مش متأكد من المبلغ، دوس على الرقم الصح من اللي تحت:`,`This is a ${ty.k} receipt${fr} — not sure of the amount, tap the right number below:`)})():tr('ما لقيتش المبلغ — اكتبه بإيدك:','I could not find the amount — type it:');
+    :r.amount?(()=>{const ty=TYPES.find(x=>x.k===r.type)||{k:r.type,ar:r.type}, ka=ty.k==='Invoice'?'فاتورة':`فاتورة ${ty.ar}`, ke=ty.k==='Invoice'?'a receipt':`a ${ty.k} receipt`, fr=r.merchant?tr(` من ${r.merchant}`,` from ${r.merchant}`):'';
+      return r.qr?tr(`✅ دي ${ka}${fr} — الإجمالي شامل الضريبة ${fmt(r.amount)} (من كود الـ QR بتاع الفاتورة، مظبوط بالهللة). راجعها:`,`✅ This is ${ke}${fr} — total incl. VAT ${fmt(r.amount)} (from the invoice QR code, exact). Check it:`)
+        :r.sure?tr(`دي ${ka}${fr} — الإجمالي شامل الضريبة ${fmt(r.amount)}. راجعها:`,`This is ${ke}${fr} — total incl. VAT ${fmt(r.amount)}. Check it:`)
+        :tr(`دي ${ka}${fr} — مش متأكد من المبلغ، دوس على الرقم الصح من اللي تحت:`,`This is ${ke}${fr} — not sure of the amount, tap the right number below:`)})():tr('ما لقيتش المبلغ — اكتبه بإيدك:','I could not find the amount — type it:');
   const f=document.createElement('div'); f.className='ocrForm';
   f.innerHTML=`<label class="f">${tr('النوع','Type')}<select id="ocType"></select></label>
     <label class="f">${tr('المبلغ (SAR)','Amount (SAR)')}<input id="ocAmt" inputmode="decimal" autocomplete="off"></label>
@@ -3218,7 +3218,7 @@ $('shBtn').onclick=async()=>{
 };
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- quick update: version.json is never cached; a newer one shows a bar, one tap reloads ---------- */
-const APP_VER='2026.12.08.1';
+const APP_VER='2026.12.08.2';
 $('verTxt').textContent=APP_VER;
 /* update = check the internet first, then let the new service worker take over; the saved copy is NOT deleted
    (deleting it and then losing the connection left Safari with «FetchEvent.respondWith … Returned response is null»);
