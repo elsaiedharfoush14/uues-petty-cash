@@ -24,6 +24,7 @@ this repo, so GitHub is the single source of truth — never leave work only in 
   إيه», show him the latest lines as a numbered list; when he picks one, continue that work.
 
 ## Status
+- **v2026.12.08.1** (2026-12-08): he said the receipt TOTAL reads wrong (urgent). `qrReceipt()` reads the ZATCA QR first (exact total / date / seller), OCR fallback = eng psm 6 + rules (riyal sign, purchase amount, fuel litres × price, counts never sure). 29 real receipts: 7 → 20 right. Bench: `E:\Work\Automation_Tools\petty_cash_appeceipt_bench`.
 - **v2026.12.05.4** (2026-12-05): he said the icon background is black in day mode + «اختار اسم» instead of «عهدة TrueLoop» →
   home-screen icons = WHITE background + the colour TrueLoop mark (from `TrueLoop_Brand\logo\png_hd\TrueLoop_mark.png`, old navy ones in
   %TEMP%\petty_old_icons_navy), icon URLs `?v=3`; app name «عهدتي» / EN «Ohdati Petty Cash» (title, manifest, apple title, splash, header,
