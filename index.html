@@ -2698,12 +2698,13 @@ function renderProjects(){
   let L;
   if(q&&!exact) L=projects.filter(p=>(p.name+' '+(p.code||'')).toLowerCase().includes(q)).slice(0,8);
   else{const used=[...custodies].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0)).map(c=>projects.find(p=>p.name===c.project)).filter(Boolean);
-    L=[...new Set([exact,...used,...(projects.length>8?[]:projects)].filter(Boolean))].slice(0,projects.length>8?6:8)}
+    const newest=projects.slice().sort((a,b)=>String(b.code||'').localeCompare(String(a.code||'')));
+    L=[...new Set([exact,...used,...newest].filter(Boolean))].slice(0,8)}
   L.forEach(p=>{const b=document.createElement('button');b.className='chip';b.type='button';
     b.setAttribute('aria-pressed',cur===p.name);b.textContent=p.name+' · '+p.code;
     b.onclick=()=>{$('nProj').value=p.name;$('nFile').value=p.code;renderProjects()};C.appendChild(b)});
   if(projects.length>L.length){const n=document.createElement('span');n.className='note';
-    n.textContent=q&&!exact?(L.length?'':tr('مفيش مشروع بالاسم ده — هيتحفظ جديد','No project by that name — it will be saved as new')):tr(`اكتب حرفين من اسم المشروع أو الكود يطلعلك من ${projects.length} مشروع`,`Type part of the name or code to search ${projects.length} projects`);
+    n.textContent=q&&!exact?(L.length?'':tr('مفيش مشروع بالاسم ده — هيتحفظ جديد','No project by that name — it will be saved as new')):tr(`و${projects.length-L.length} مشروع كمان — اكتب حرفين من الاسم أو الكود يطلعلك`,`${projects.length-L.length} more — type part of the name or code`);
     if(n.textContent)C.appendChild(n)}
 }
 $('nProj').addEventListener('input',()=>{const c=codeOf($('nProj').value);if(c)$('nFile').value=c;renderProjects()});
@@ -3235,7 +3236,7 @@ $('shBtn').onclick=async()=>{
 };
 if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
 /* ---------- quick update: version.json is never cached; a newer one shows a bar, one tap reloads ---------- */
-const APP_VER='2026.12.19.2';
+const APP_VER='2026.12.19.3';
 $('verTxt').textContent=APP_VER;
 /* update = check the internet first, then let the new service worker take over; the saved copy is NOT deleted
    (deleting it and then losing the connection left Safari with «FetchEvent.respondWith … Returned response is null»);
@@ -3280,7 +3281,7 @@ function lsColl(name){return{doc:id=>({
   mvInit(o); setEmp(o.name||''); setSig(o.sig||''); renderProjects(); render();
 })();
 /* company project list (projects.json = the SharePoint «Active Projects» folders): added once per list version, on every phone */
-(async()=>{
+const syncProj=async()=>{
   if(memMode||LS.bad) return;
   try{
     const j=await (await fetch('projects.json?t='+Date.now(),{cache:'no-store'})).json();
@@ -3298,7 +3299,8 @@ function lsColl(name){return{doc:id=>({
     renderProjects();
     if(n) setTimeout(()=>toast(tr(`📋 اتضاف ${n} مشروع لقايمة المشاريع`,`📋 ${n} projects added to your project list`)),2600);
   }catch(e){}
-})();
+};
+syncProj(); document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')syncProj()});
 </script>
 </body>
 </html>
