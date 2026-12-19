@@ -1,4 +1,4 @@
-const CACHE='uues-pc-v69';
+const CACHE='uues-pc-v70';
 const ASSETS=['./','index.html','exceljs.min.js','manifest.webmanifest','icon-192.png','icon-512.png','apple-touch-icon.png','maskable-512.png','icon-192.png?v=3','icon-512.png?v=3','apple-touch-icon.png?v=3','maskable-512.png?v=3','jsQR.js','logo-full.png','logo-mark.png','qr-install.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CACHE).then(c=>c.addAll(ASSETS)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
@@ -10,8 +10,8 @@ const OFFLINE='<!doctype html><html lang="ar" dir="rtl"><meta charset="utf-8"><m
 const offline=()=>new Response(OFFLINE,{status:503,headers:{'Content-Type':'text/html; charset=utf-8'}});
 self.addEventListener('fetch',e=>{
   const r=e.request; if(r.method!=='GET'||new URL(r.url).origin!==location.origin) return;
-  // version.json always goes to the network (it is how the app learns about a new release)
-  if(new URL(r.url).pathname.endsWith('/version.json')) return;
+  // version.json + projects.json always go to the network (it is how the app learns about a new release)
+  if(/\/(version|projects)\.json$/.test(new URL(r.url).pathname)) return;
   // the page: network first (to pick up updates); offline → the saved copy → a friendly «no internet» page
   if(r.mode==='navigate'){e.respondWith((async()=>{
     try{const res=await fetch(r);
